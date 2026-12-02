@@ -1,21 +1,165 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Alex Harris · Product Engineer</title>
-    </head>
-    <body>
-        <h1>Product Engineer</h1>
-        <p>Text here</p>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alex Harris · Product Engineer</title>
+<meta name="description" content="Alex Harris, Product Engineer. I build software people actually use, and write down why.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FAF8F3;
+    --ink: #23262B;
+    --muted: #5B6068;
+    --line: #E3DFD5;
+    --teal: #1F7A6F;
+    --coral: #C8553D;
+    --blue: #3A6EA5;
+    --amber: #A86B12;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 17px/1.6 var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  main {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: clamp(48px, 12vh, 120px) 24px 56px;
+  }
+  .mono { font-family: var(--mono); }
 
-        <h2>Crumbs</h2>
-        <p>Text here</p>
+  a { color: var(--blue); text-decoration: underline; text-decoration-color: rgba(58,110,165,.35); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-color: currentColor; }
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
 
-        <h2>How I work (?)</h2>
-        <p>Text here</p>
+  .prompt { font: 500 14px/1 var(--mono); margin: 0 0 40px; color: var(--ink); }
+  .prompt .check { color: var(--teal); }
+  .prompt .cursor { display: inline-block; width: 8px; height: 15px; background: var(--ink); vertical-align: -2px; margin-left: 4px; opacity: .7; animation: blink 1.1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .prompt .cursor { animation: none; } }
 
-        <h2>Contact</h2>
-        <p>Text here</p>
-    </body>
+  .status { font: 400 13px/1.4 var(--mono); color: var(--muted); margin: 0 0 20px; display: flex; align-items: center; gap: 8px; }
+  .status .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--amber); flex: none; }
+
+  .name { font-size: 18px; font-weight: 500; margin: 0 0 6px; color: var(--muted); }
+  h1 { font-size: clamp(40px, 9vw, 56px); line-height: 1.05; letter-spacing: -0.025em; font-weight: 600; margin: 0; }
+  .rule { width: 48px; height: 1px; background: var(--coral); border: 0; margin: 24px 0; }
+  .lede { font-size: 19px; margin: 0 0 56px; max-width: 32em; }
+
+  .card {
+    border: 1px solid var(--line);
+    border-left: 1px solid var(--teal);
+    border-radius: 6px;
+    padding: 28px 28px 24px;
+    background: #FFFEFB;
+  }
+  .card h2 { font-size: 20px; font-weight: 600; margin: 0 0 8px; }
+  .card p { margin: 0 0 20px; color: var(--ink); }
+  .install {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    border: 1px solid var(--line); border-radius: 4px;
+    padding: 8px 8px 8px 14px; background: var(--bg);
+    font: 400 14px/1.4 var(--mono);
+  }
+  .install code { font: inherit; overflow-x: auto; white-space: nowrap; }
+  .install code .sigil { color: var(--muted); user-select: none; }
+  .copy {
+    font: 500 12px/1 var(--mono); color: var(--ink);
+    background: transparent; border: 1px solid var(--line); border-radius: 3px;
+    padding: 7px 10px; cursor: pointer; flex: none;
+  }
+  .copy:hover { border-color: var(--ink); }
+  .card-links { display: flex; gap: 20px; margin-top: 18px; font-size: 15px; }
+
+  .find { margin-top: 56px; }
+  .label { font: 400 12px/1 var(--mono); color: var(--muted); text-transform: lowercase; letter-spacing: .02em; margin: 0 0 14px; }
+  .social { display: flex; flex-wrap: wrap; gap: 12px 28px; list-style: none; padding: 0; margin: 0; font-size: 16px; }
+  .social a { display: inline-flex; align-items: center; gap: 8px; }
+  .social svg { width: 16px; height: 16px; flex: none; fill: currentColor; }
+
+  footer { margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--line); font: 400 13px/1.5 var(--mono); color: var(--muted); }
+
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  @media (max-width: 480px) {
+    body { font-size: 16px; }
+    .card { padding: 22px 20px 20px; }
+    .lede { font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="prompt" aria-label="aharris.dev terminal prompt"><span class="check">✓</span> aharris.dev $<span class="cursor" aria-hidden="true"></span></p>
+
+  <p class="status"><span class="dot" aria-hidden="true"></span>// under construction · more soon</p>
+
+  <p class="name">Alex Harris</p>
+  <h1>Product Engineer</h1>
+  <hr class="rule">
+  <p class="lede">I build software people actually use, and write down why.</p>
+
+  <section class="card" aria-labelledby="crumbs-title">
+    <h2 id="crumbs-title">Crumbs 🦆</h2>
+    <p>A little duck debugging companion for your terminal. It prompts you instead of handing you the answer, so your mind stays sharp.</p>
+    <div class="install">
+      <code><span class="sigil">$ </span><span id="cmd">npx crumbs-duck</span></code>
+      <button class="copy" type="button" data-copy="npx crumbs-duck" aria-label="Copy install command">copy</button>
+    </div>
+    <span class="sr-only" role="status" id="copy-status"></span>
+    <div class="card-links">
+      <a href="https://github.com/iamspeedyalex/crumbs">GitHub</a>
+      <a href="https://www.npmjs.com/package/crumbs-duck">npm</a>
+    </div>
+  </section>
+
+  <section class="find" aria-labelledby="find-title">
+    <h2 class="label" id="find-title">find me</h2>
+    <ul class="social">
+      <li><a href="https://x.com/thedevalex">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.3 22H3.2l7.3-8.3L2.8 2h6.4l4.4 5.9L18.9 2Zm-1.1 18.1h1.7L8.3 3.8H6.5l11.3 16.3Z"/></svg>X</a></li>
+      <li><a href="https://www.linkedin.com/in/iamspeedyalex">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>LinkedIn</a></li>
+      <li><a href="https://daily.dev/thedevalex">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 4.2 1 10.8a1.7 1.7 0 0 0 0 2.4l6.6 6.6 2.4-2.4L4.6 12l5.4-5.4-2.4-2.4Zm8.8 0-2.4 2.4 5.4 5.4-5.4 5.4 2.4 2.4 6.6-6.6a1.7 1.7 0 0 0 0-2.4l-6.6-6.6Zm-2.9 3.2L8.4 12.5l2.4 2.4 5.1-5.1-2.4-2.4Z"/></svg>daily.dev</a></li>
+    </ul>
+  </section>
+
+  <footer>
+    <a href="https://github.com/iamspeedyalex/aharris.dev">Source on GitHub</a>
+  </footer>
+</main>
+<script>
+  document.querySelectorAll('[data-copy]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.getAttribute('data-copy');
+      var done = function () {
+        btn.textContent = 'copied';
+        document.getElementById('copy-status').textContent = 'Copied to clipboard';
+        setTimeout(function () { btn.textContent = 'copy'; document.getElementById('copy-status').textContent = ''; }, 1600);
+      };
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(done);
+      } else {
+        var r = document.createRange(); r.selectNodeContents(document.getElementById('cmd'));
+        var s = getSelection(); s.removeAllRanges(); s.addRange(r);
+        document.execCommand('copy'); s.removeAllRanges(); done();
+      }
+    });
+  });
+</script>
+</body>
 </html>
