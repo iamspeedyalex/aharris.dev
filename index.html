@@ -82,6 +82,7 @@
     padding: 7px 10px; cursor: pointer; flex: none;
   }
   .copy:hover { border-color: var(--ink); }
+  .card .hint { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
   .card-links { display: flex; gap: 20px; margin-top: 18px; font-size: 15px; }
 
   .find { margin-top: 56px; }
@@ -119,6 +120,7 @@
       <code><span class="sigil">$ </span><span id="cmd">npx crumbs-duck</span></code>
       <button class="copy" type="button" data-copy="npx crumbs-duck" aria-label="Copy install command">copy</button>
     </div>
+    <p class="hint">Seeing 'No versions available'? Your npm skips <a href="https://github.com/iamspeedyalex/crumbs#trying-a-brand-new-version">brand-new releases</a>, so wait a few days or run <code>npx --min-release-age=0 crumbs-duck</code>.</p>
     <span class="sr-only" role="status" id="copy-status"></span>
     <div class="card-links">
       <a href="https://github.com/iamspeedyalex/crumbs">GitHub</a>
